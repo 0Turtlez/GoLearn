@@ -19,6 +19,7 @@ type SaveData struct {
 
 func main() {
 
+	ClearConsole()
 	saveData := LoadDataFromJSON()
 	score = saveData.Score
 	fmt.Printf("Loaded saved score: %d\n", score)
@@ -29,23 +30,54 @@ func main() {
 
 func game() {
 	for {
-		fmt.Printf("\rScore: %d", score)
+		fmt.Println(score)
 
 		userInput := ReadInput()
 
 		if userInput == "" {
-			//ClearConsole()
+			ClearConsole()
 			score++
 			continue
 		}
 
-		if userInput == "exit" {
+		if userInput == "h" || userInput == "help" {
+			ClearConsole()
+			fmt.Println("-------------------------------------")
+			fmt.Println("Type h or help for list of commands")
+			fmt.Println("Type s or store to open store")
+			fmt.Println("Type e or exit to open store")
+			fmt.Println("-------------------------------------")
+		}
 
+		if userInput == "e" || userInput == "exit" {
 			saveData := SaveData{
 				Score: score,
 			}
 			SaveDataToJSON(saveData)
+			break
+		}
 
+		if userInput == "s" || userInput == "shop" {
+			ClearConsole()
+			Shop()
+		}
+	}
+}
+
+func Shop() {
+	for {
+		// print shop details
+		fmt.Println("Welcome to shop!")
+		// Read Userinput
+		userInput = ReadInput()
+
+		// poccess userinput
+		if userInput == "" {
+			ClearConsole()
+		}
+		// poccess userinput
+		if userInput == "e" || userInput == "exit" {
+			ClearConsole()
 			break
 		}
 	}
