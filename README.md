@@ -10,7 +10,7 @@
 
 ### Data Manipulation:
  - [x] cli_clicker
- - [ ] cli_note_taking 
+ - [x] cli_note_taking 
  - [ ] cli_file_organizer
  - [ ] cli_pomodoro
  - [ ] simple_mod_installer
