@@ -84,7 +84,7 @@ func OpenCommandMenu() {
 	case "7", "delete item", "di":
 		DeleteItem()
 		break
-	case "0", "exit", "ee":
+	case "0", "c", "ee":
 		os.Exit(0)
 		break
 		// case "h", "help":
